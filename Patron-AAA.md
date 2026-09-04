@@ -40,6 +40,5 @@ También se crea un `Registry` nuevo antes de cada prueba. Así, un documento re
 | Edad máxima válida | `age = 120` | `VALID` | `shouldAcceptMaxAge120` |
 | Edad superior al máximo | `age = 121` | `INVALID_AGE` | `shouldRejectWhenAgeIsOver120` |
 | Documento repetido | mismo `id` dos veces | segundo: `DUPLICATED` | `shouldRejectWhenIsDuplicated` |
-| Documento inválido y persona no viva | `id = 0`, `alive = false` | `INVALID` | `shouldReturnInvalidWhenDeadPersonHasInvalidId` |
 
 Los valores `-1`, `0`, `17`, `18`, `120` y `121` se eligieron porque son los puntos donde cambia el resultado de la regla de edad.
