@@ -26,6 +26,24 @@ PIT va un paso más allá de JaCoCo: cambia pequeñas partes del código y compr
 
 > PIT generó 24 mutaciones. Las pruebas eliminaron 22 (92 % de mutation coverage). Las 2 restantes quedaron sin cobertura: pertenecen a código que las pruebas no ejecutan. No hubo mutantes sobrevivientes, porque los 22 mutantes ejecutados por la suite fueron detectados y eliminados (test strength: 100 %).
 
+### Contraejemplo reducido con jqwik
+
+En una demostración controlada, la propiedad de menores falló al esperar temporalmente `VALID`. jqwik redujo el caso a una persona viva con id `1` y edad `0`, cuyo resultado real fue `UNDERAGE`. Este caso mínimo facilita identificar que cualquier edad menor de 18 no puede registrarse como válida.
+
+<img width="1634" height="720" alt="image" src="https://github.com/user-attachments/assets/d5efafb9-0b17-43d2-9b6a-3a45d207c071" />
+
+### Demostración controlada de un mutante sobreviviente
+
+Para esta demostración se deshabilitó temporalmente la prueba que verifica que una persona de 18 años es válida, y se ejecutó ese caso sin una aserción. PIT encontró un mutante sobreviviente en el límite de edad: la prueba ejecutaba el código, pero no verificaba que 18 debía devolver `VALID`.
+
+Al restaurar `shouldAcceptAdultAt18`, la aserción `assertEquals(RegisterResult.VALID, result)` elimina ese mutante. La ejecución final restaurada vuelve a tener 92 % de mutation coverage y ningún mutante sobreviviente.
+
+<img width="825" height="318" alt="image" src="https://github.com/user-attachments/assets/3beec29a-2160-4fc9-ab2f-9bda8f2ae7d7" />
+
+
+<img width="1212" height="417" alt="image" src="https://github.com/user-attachments/assets/00021b5f-2dd1-424a-a0a4-2189d4b1e1fe" />
+
+
 ## Reflexión personal
 
 1. ¿Qué escenario no cubriste y por qué?
