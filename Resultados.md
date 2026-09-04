@@ -2,7 +2,7 @@
 
 ## Ejecución de las pruebas
 
-El comando `mvn clean verify` terminó correctamente con **18 pruebas**: 13 pruebas unitarias y 6 pruebas basadas en propiedades.
+El comando `mvn clean verify` terminó correctamente con **18 pruebas**: 12 pruebas unitarias y 6 pruebas basadas en propiedades.
 
 Las propiedades de jqwik prueban mil combinaciones por ejecución. Incluyen reglas de negocio como menor de edad, edad mayor a 120 y documento repetido; también incluyen propiedades estructurales como que el resultado no dependa de otra instancia y que nunca sea `null`.
 
